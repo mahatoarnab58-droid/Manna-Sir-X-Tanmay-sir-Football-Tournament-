@@ -145,7 +145,7 @@ function renderFixtures(){
   document.getElementById("fixtures").innerHTML=html;
 }
 function updateAll(){
-  if(!isAdmin){ alert("Admin Login Koro!"); return; }
+  
   let stats={};
   teams.forEach(t=>stats[t]={P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0});
   fixtures.forEach((f,i)=>{
