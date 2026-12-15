@@ -3,73 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manna Sir X Tanmay Sir Football Tournament</title>
+<title>Manna Sir Football Tournament</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#0f0f0f;color:#fff;padding:15px}
 .header{text-align:center;padding:25px 10px;background:linear-gradient(135deg,#ff6b00,#ff9a00);border-radius:15px;margin-bottom:15px}
-.header h1{font-size:26px;line-height:1.2}
-.header p{margin-top:8px;opacity:.9}
+.header h1{font-size:24px;line-height:1.2}
+.header p{margin-top:8px;opacity:.9;font-size:13px}
+.info{display:flex;gap:10px;margin-bottom:15px}
+.info div{flex:1;background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:#aaa}
+.info b{display:block;color:#fff;font-size:14px;margin-top:4px}
 .card{background:#1a1a1a;border-radius:15px;padding:15px;margin-bottom:15px;border:1px solid #333}
-.card h2{color:#ff9a00;font-size:18px;margin-bottom:12px;border-bottom:1px solid #333;padding-bottom:8px}
+.card h2{color:#ff9a00;font-size:18px;margin-bottom:12px;border-bottom:1px solid #333;padding-bottom:8px;text-align:center}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{color:#aaa;text-align:left;padding:8px 4px;font-size:12px}
-td{padding:10px 4px;border-top:1px solid #2a2a2a}
+th{color:#aaa;text-align:left;padding:8px 2px;font-size:11px}
+td{padding:10px 2px;border-top:1px solid #2a2a2a;text-align:left}
 .team{font-weight:700}
-.match{background:#222;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.match-info{font-size:13px;color:#aaa}
-.match-teams{font-weight:700;font-size:15px;margin:4px 0}
-.score{background:#ff6b00;padding:6px 14px;border-radius:20px;font-weight:800;font-size:16px;white-space:nowrap}
-.lock{background:#1a3a1a;border:1px solid #2a7a2a;color:#7dff7d;padding:12px;border-radius:12px;text-align:center;font-size:13px;margin-bottom:15px}
+.match{background:#222;border-radius:12px;padding:12px;margin-bottom:10px}
+.match-info{font-size:12px;color:#ff9a00;font-weight:700}
+.match-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.match-teams{font-weight:700;font-size:14px}
+.score-box{display:flex;align-items:center;gap:5px}
+.score-box input{width:42px;background:#111;color:#fff;border:1px solid #ff6b00;border-radius:8px;padding:7px;text-align:center;font-size:16px;font-weight:800}
+.knock{background:linear-gradient(135deg,#1a2a1a,#222);border:1px solid #2a7a2a;border-radius:12px;padding:12px;margin-bottom:10px}
+.knock b{color:#7dff7d}
+.btn{background:#ff6b00;color:#fff;border:none;width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;margin-bottom:15px}
+.lock{background:#1a3a1a;border:1px solid #2a7a2a;color:#7dff7d;padding:10px;border-radius:12px;text-align:center;font-size:12px;margin-bottom:15px}
 .scorer{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2a2a2a}
-.footer{text-align:center;color:#666;font-size:12px;padding:15px}
+.guide{font-size:13px;line-height:1.7;color:#ccc}
+.guide li{margin-bottom:8px;margin-left:15px}
+.footer{text-align:center;color:#ff9a00;font-weight:800;font-size:13px;padding:15px}
+input[type=text]{background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;width:100%}
 </style>
 </head>
 <body>
 
 <div class="header">
-<h1>⚽ MANNA SIR X TANMAY SIR<br>FOOTBALL TOURNAMENT</h1>
-<p>Class 11 • Class 12 • Batch 2026 • Batch 2024 • Ex-Student</p>
+<h1>⚽ MANNA SIR FOOTBALL<br>TOURNAMENT</h1>
+<p>MANNA SIR X TANMAY SIR • OFFICIAL MATCH FIXTURES</p>
 </div>
 
-<div class="lock">🔒 LIVE SCORE - Only Admin Can Update<br>Score dekhte parbe, bodlate parbe na</div>
+<div class="info">
+<div>START<b>9:00 AM</b></div>
+<div>DURATION<b>20 MINUTES</b></div>
+<div>FORMAT<b>10 + 10 MIN</b></div>
+</div>
+
+<div class="lock">🔒 Score bosale sudhu tomar phone e dekhabe. Sobaike dekhate GitHub e Commit korte hobe - jeta sudhu Admin parbe.</div>
 
 <div class="card">
-<h2>📊 POINTS TABLE</h2>
-<table>
-<tr><th>TEAM</th><th>P</th><th>W</th><th>D</th><th>L</th><th>PTS</th></tr>
-<tr><td class="team">Class 11</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
-<tr><td class="team">Class 12</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
-<tr><td class="team">Batch 2026</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
-<tr><td class="team">Batch 2024</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
-<tr><td class="team">Ex-Student</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<h2>📊 POINTS TABLE - AUTO</h2>
+<table id="pointsTable">
+<tr><th>#</th><th>TEAM</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GD</th><th>PTS</th></tr>
 </table>
+<p style="font-size:11px;color:#aaa;margin-top:8px;text-align:center">Top 1 = Direct FINAL • 2nd vs 3rd = SEMI-FINAL</p>
+</div>
+
+<button class="btn" onclick="updateAll()">🔄 UPDATE ALL SCORES</button>
+
+<div class="card">
+<h2>📅 MATCH FIXTURES - OFFICIAL</h2>
+<div id="fixtures"></div>
 </div>
 
 <div class="card">
-<h2>📅 FIXTURES & RESULTS</h2>
-
-<div class="match"><div><div class="match-info">M01 • GROUP STAGE</div><div class="match-teams">Class 11 vs Batch 2026</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
-<div class="match"><div><div class="match-info">M02 • GROUP STAGE</div><div class="match-teams">Class 12 vs Batch 2024</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
-<div class="match"><div><div class="match-info">M03 • GROUP STAGE</div><div class="match-teams">Ex-Student vs Class 11</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
-<div class="match"><div><div class="match-info">M04 • GROUP STAGE</div><div class="match-teams">Batch 2026 vs Class 12</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
-<div class="match"><div><div class="match-info">M05 • GROUP STAGE</div><div class="match-teams">Batch 2024 vs Ex-Student</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
-<div class="match"><div><div class="match-info">M06 • GROUP STAGE</div><div class="match-teams">Class 11 vs Class 12</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
-<div class="match"><div><div class="match-info">M07 • GROUP STAGE</div><div class="match-teams">Batch 2026 vs Batch 2024</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
-<div class="match"><div><div class="match-info">M08 • GROUP STAGE</div><div class="match-teams">Class 12 vs Ex-Student</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
-<div class="match"><div><div class="match-info">M09 • GROUP STAGE</div><div class="match-teams">Class 11 vs Batch 2024</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
-<div class="match"><div><div class="match-info">M10 • GROUP STAGE</div><div class="match-teams">Batch 2026 vs Ex-Student</div><div class="match-info">Match Not Started</div></div><div class="score">- : -</div></div>
-
+<h2>🏆 KNOCKOUT - AUTO</h2>
+<div class="knock"><div style="font-size:12px;color:#ff9a00;font-weight:700">SEMI-FINAL - 2nd vs 3rd</div><div id="semiText" style="font-weight:700;margin:6px 0">Wait for League to Finish</div><div class="score-box"><input id="semi1" type="number" placeholder="0"> - <input id="semi2" type="number" placeholder="0"></div><div id="semiWinner" style="font-size:12px;color:#7dff7d;margin-top:6px"></div></div>
+<div class="knock"><div style="font-size:12px;color:#ff9a00;font-weight:700">FINAL - Top 1 vs Semi Winner</div><div id="finalText" style="font-weight:700;margin:6px 0">Wait for Semi-Final</div><div class="score-box"><input id="final1" type="number" placeholder="0"> - <input id="final2" type="number" placeholder="0"></div><div id="champion" style="font-size:14px;color:#ff9a00;font-weight:800;margin-top:6px"></div></div>
 </div>
 
 <div class="card">
-<h2>🏆 KNOCKOUT
+<h2>⚽ TOP GOAL SCORERS</h2>
+<div style="display:flex;gap:8px;margin-bottom:8px"><input id="scorerName" type="text" placeholder="Player Name"><input id="scorerGoal" type="number" placeholder="Goals" style="width:80px"><button onclick="addScorer()" style="background:#ff6b00;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Add</button></div>
+<div id="scorerList"><div class="scorer"><span>Coming Soon</span><span>0 Goals</span></div></div>
+</div>
+
+<div class="card">
+<h2>⭐ MAN OF THE MATCH</h2>
+<div style="display:flex;gap:8px;margin-bottom:8px"><input id="motmMatch" type="text" placeholder="Match No. e.g. M01"><input id="motmName" type="text" placeholder="Player Name"><button onclick="addMotm()" style="background:#ff6b00;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Add</button></div>
+<div id="motmList"><div class="scorer"><span>Coming Soon</span><span>-</span></div></div>
+</div>
+
+<div class="card">
+<h2>📋 TOURNAMENT GUIDELINES</h2>
+<ul class="guide">
+<li>Each match will consist of 20 minutes of play.</li>
+<li>Each match will have two halves of 10 minutes each.</li>
+<li>All teams are requested to report before the tournament begins.</li>
+<li>Teams must follow the organisers' instructions and maintain discipline and sportsmanship.</li>
+</ul>
+</div>
+
+<div class="footer">ONE TEAM • ONE DREAM • ONE CHAMPION</div>
+
+<script>
+const teams = ["Class 11","Class 12","Batch 2026","Batch 2024","Team Ex Students"];
+const fixtures = [
+["M01","Class 11","Class 12"],
+["M02","Batch 2026","Batch 2024"],
+["M03","Team Ex Students","Class 11"],
+["M04","Batch 2026","Class 12"],
+["M05","Batch 2024","Class 12"],
+["M06","Team Ex Students","Batch 2026"],
+["M07","Batch 2024","Team Ex Students"],
+["M08","Batch 2026","Class 11"],
+["M09","Batch 2024","Class 11"],
+["M10","Team Ex Students","Class 12"]
+];
+let scorers=[];
+let motms=[];
+
+function renderFixtures(){
+  let html="";
+  fixtures.forEach((f,i)=>{
+    html+=`<div class="match"><div class="match-info">MATCH ${f[0]} • GROUP STAGE</div><div class="match-row"><div class="match-teams">${f[1]} vs ${f[2]}</div><div class="score-box"><input id="s${i}a" type="number" placeholder="-"><span>:</span><input id="s${i}b" type="number" placeholder="-"></div></div></div>`;
+  });
+  document.getElementById("fixtures").innerHTML=html;
+}
+function updateAll(){
+  let stats={};
+  teams.forEach(t=>stats[t]={P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0});
+  fixtures.forEach((f,i)=>{
+    let a=document.getElementById("s"+i+"a").value;
+    let b=document.getElementById("s"+i+"b").value;
+    if(a===""||b==="") return;
+    a=parseInt(a); b=parseInt(b);
+    let t1=stats[f[1]], t2=stats[f[2]];
+    t1.P++; t2.P++; t1.GF+=a; t1.GA+=b; t2.GF+=b; t2.GA+=a;
+    if(a>b){t1.W++; t2.L++; t1.PTS+=3;}
+    else if(b>a){t2.W++; t1.L++; t2.PTS+=3;}
+    else{t1.D++; t2.D++; t1.PTS+=1; t2.PTS+=1;}
+  });
+  let sorted=teams.map(t=>({name:t,...stats[t],GD:stats[t].GF-stats[t].GA})).sort((x,y)=> y.PTS-x.PTS || y.GD-x.GD || y.GF-x.GF);
+  let html=`<tr><th>#</th><th>TEAM</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GD</th><th>PTS</th></tr>`;
+  sorted.forEach((s,idx)=>{
+    let tag = idx==0?" 🏆 FINAL" : idx==1||idx==2?" • SEMI" : "";
+    html+=`<tr><td>${idx+1}</td><td class="team">${s.name}<span style="font-size:10px;color:#7dff7d">${tag}</span></td><td>${s.P}</td><td>${s.W}</td><td>${s.D}</td><td>${s.L}</td><td>${s.GF}</td><td>${s.GD}</td><td><b>${s.PTS}</b></td></tr>`;
+  });
+  document.getElementById("pointsTable").innerHTML=html;
+  // Knockout Auto
+  if(sorted[1] && sorted[2]){
+    document.getElementById("semiText").innerText = sorted[1].name + " vs " + sorted[2].name;
+    let s1=document.getElementById("semi1").value, s2=document.getElementById("semi2").value;
+    let semiWinner="";
+    if(s1!==""&&s2!==""){
+      semiWinner = parseInt(s1)>parseInt(s2) ? sorted[1].name : parseInt(s2)>parseInt(s1) ? sorted[2].name : "Draw - Penalty Needed";
+      document.getElementById("semiWinner").innerText = "Semi Winner: "+semiWinner;
+    }
+    if(semiWinner && semiWinner!=="Draw - Penalty Needed"){
+      document.getElementById("finalText").innerText = sorted[0].name + " vs " + semiWinner;
+      let f1=document.getElementById("final1").value, f2=document.getElementById("final2").value;
+      if(f1!==""&&f2!==""){
+        let champ = parseInt(f1)>parseInt(f2) ? sorted[0].name : parseInt(f2)>parseInt(f1) ? semiWinner : "Draw";
+        document.getElementById("champion").innerText = champ==="Draw" ? "Draw - Penalty Needed" : "🏆 CHAMPION: "+champ;
+      }
+    }
+  }
+}
+function addScorer(){
+  let n=document.getElementById("scorerName").value, g=document.getElementById("scorerGoal").value;
+  if(!n||!g) return;
+  scorers.push({n,g:parseInt(g)}); scorers.sort((a,b)=>b.g-a.g);
+  document.getElementById("scorerList").innerHTML=scorers.map(s=>`<div class="scorer"><span>${s.n}</span><span>${s.g} Goals</span></div>`).join("");
+  document.getElementById("scorerName").value=""; document.getElementById("scorerGoal").value="";
+}
+function addMotm(){
+  let m=document.getElementById("motmMatch").value, n=document.getElementById("motmName").value;
+  if(!m||!n) return;
+  motms.push({m,n});
+  document.getElementById("motmList").innerHTML=motms.map(s=>`<div class="scorer"><span>${s.m} - ${s.n}</span><span>⭐ MOTM</span></div>`).join("");
+  document.getElementById("motmMatch").value=""; document.getElementById("motmName").value="";
+}
+renderFixtures();
+updateAll();
+</script>
+</body>
+</html>
