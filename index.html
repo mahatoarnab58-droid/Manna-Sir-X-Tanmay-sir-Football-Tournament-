@@ -17,23 +17,27 @@ body{background:#0f0f0f;color:#fff;padding:15px}
 .card h2{color:#ff9a00;font-size:18px;margin-bottom:12px;border-bottom:1px solid #333;padding-bottom:8px;text-align:center}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{color:#aaa;text-align:left;padding:8px 2px;font-size:11px}
-td{padding:10px 2px;border-top:1px solid #2a2a2a;text-align:left}
+td{padding:10px 2px;border-top:1px solid #2a2a2a}
 .team{font-weight:700}
 .match{background:#222;border-radius:12px;padding:12px;margin-bottom:10px}
 .match-info{font-size:12px;color:#ff9a00;font-weight:700}
 .match-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .match-teams{font-weight:700;font-size:14px}
 .score-box{display:flex;align-items:center;gap:5px}
-.score-box input{width:42px;background:#111;color:#fff;border:1px solid #ff6b00;border-radius:8px;padding:7px;text-align:center;font-size:16px;font-weight:800}
+.score-box input{width:42px;background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:7px;text-align:center;font-size:16px;font-weight:800}
+.score-box input:disabled{background:#1a1a1a;color:#888;border-color:#222}
 .knock{background:linear-gradient(135deg,#1a2a1a,#222);border:1px solid #2a7a2a;border-radius:12px;padding:12px;margin-bottom:10px}
-.knock b{color:#7dff7d}
-.btn{background:#ff6b00;color:#fff;border:none;width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;margin-bottom:15px}
+.btn{background:#ff6b00;color:#fff;border:none;width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;margin-bottom:10px}
+.btn:disabled{background:#444;color:#888;cursor:not-allowed}
+.admin-btn{background:#222;color:#ff9a00;border:1px solid #ff9a00;width:100%;padding:12px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:15px}
 .lock{background:#1a3a1a;border:1px solid #2a7a2a;color:#7dff7d;padding:10px;border-radius:12px;text-align:center;font-size:12px;margin-bottom:15px}
+.locked-msg{font-size:11px;color:#ff6b00;text-align:center;margin-top:6px}
 .scorer{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2a2a2a}
 .guide{font-size:13px;line-height:1.7;color:#ccc}
 .guide li{margin-bottom:8px;margin-left:15px}
 .footer{text-align:center;color:#ff9a00;font-weight:800;font-size:13px;padding:15px}
 input[type=text]{background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;width:100%}
+input[type=text]:disabled, input[type=number]:disabled{background:#1a1a1a;color:#888}
 </style>
 </head>
 <body>
@@ -49,17 +53,17 @@ input[type=text]{background:#111;color:#fff;border:1px solid #333;border-radius:
 <div>FORMAT<b>10 + 10 MIN</b></div>
 </div>
 
-<div class="lock">🔒 Score bosale sudhu tomar phone e dekhabe. Sobaike dekhate GitHub e Commit korte hobe - jeta sudhu Admin parbe.</div>
+<div class="lock" id="lockMsg">🔒 LOCKED - Sudhu Admin Update Korte Parbe<br>Score dekhte parbe, bodlate parbe na</div>
+<button class="admin-btn" id="adminBtn" onclick="adminLogin()">🔐 ADMIN LOGIN - Score Update Korar Jonno</button>
 
 <div class="card">
 <h2>📊 POINTS TABLE - AUTO</h2>
-<table id="pointsTable">
-<tr><th>#</th><th>TEAM</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GD</th><th>PTS</th></tr>
-</table>
+<table id="pointsTable"></table>
 <p style="font-size:11px;color:#aaa;margin-top:8px;text-align:center">Top 1 = Direct FINAL • 2nd vs 3rd = SEMI-FINAL</p>
 </div>
 
-<button class="btn" onclick="updateAll()">🔄 UPDATE ALL SCORES</button>
+<button class="btn" id="updateBtn" onclick="updateAll()" disabled>🔒 LOCKED - Admin Login Koro</button>
+<p class="locked-msg" id="lockedMsg2">Score update korte ADMIN LOGIN korte hobe</p>
 
 <div class="card">
 <h2>📅 MATCH FIXTURES - OFFICIAL</h2>
@@ -68,19 +72,19 @@ input[type=text]{background:#111;color:#fff;border:1px solid #333;border-radius:
 
 <div class="card">
 <h2>🏆 KNOCKOUT - AUTO</h2>
-<div class="knock"><div style="font-size:12px;color:#ff9a00;font-weight:700">SEMI-FINAL - 2nd vs 3rd</div><div id="semiText" style="font-weight:700;margin:6px 0">Wait for League to Finish</div><div class="score-box"><input id="semi1" type="number" placeholder="0"> - <input id="semi2" type="number" placeholder="0"></div><div id="semiWinner" style="font-size:12px;color:#7dff7d;margin-top:6px"></div></div>
-<div class="knock"><div style="font-size:12px;color:#ff9a00;font-weight:700">FINAL - Top 1 vs Semi Winner</div><div id="finalText" style="font-weight:700;margin:6px 0">Wait for Semi-Final</div><div class="score-box"><input id="final1" type="number" placeholder="0"> - <input id="final2" type="number" placeholder="0"></div><div id="champion" style="font-size:14px;color:#ff9a00;font-weight:800;margin-top:6px"></div></div>
+<div class="knock"><div style="font-size:12px;color:#ff9a00;font-weight:700">SEMI-FINAL - 2nd vs 3rd</div><div id="semiText" style="font-weight:700;margin:6px 0">Wait for League to Finish</div><div class="score-box"><input id="semi1" type="number" placeholder="0" disabled> - <input id="semi2" type="number" placeholder="0" disabled></div><div id="semiWinner" style="font-size:12px;color:#7dff7d;margin-top:6px"></div></div>
+<div class="knock"><div style="font-size:12px;color:#ff9a00;font-weight:700">FINAL - Top 1 vs Semi Winner</div><div id="finalText" style="font-weight:700;margin:6px 0">Wait for Semi-Final</div><div class="score-box"><input id="final1" type="number" placeholder="0" disabled> - <input id="final2" type="number" placeholder="0" disabled></div><div id="champion" style="font-size:14px;color:#ff9a00;font-weight:800;margin-top:6px"></div></div>
 </div>
 
 <div class="card">
 <h2>⚽ TOP GOAL SCORERS</h2>
-<div style="display:flex;gap:8px;margin-bottom:8px"><input id="scorerName" type="text" placeholder="Player Name"><input id="scorerGoal" type="number" placeholder="Goals" style="width:80px"><button onclick="addScorer()" style="background:#ff6b00;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Add</button></div>
+<div style="display:flex;gap:8px;margin-bottom:8px"><input id="scorerName" type="text" placeholder="Player Name" disabled><input id="scorerGoal" type="number" placeholder="Goals" style="width:80px" disabled><button id="scorerBtn" onclick="addScorer()" disabled style="background:#444;color:#888;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Add</button></div>
 <div id="scorerList"><div class="scorer"><span>Coming Soon</span><span>0 Goals</span></div></div>
 </div>
 
 <div class="card">
 <h2>⭐ MAN OF THE MATCH</h2>
-<div style="display:flex;gap:8px;margin-bottom:8px"><input id="motmMatch" type="text" placeholder="Match No. e.g. M01"><input id="motmName" type="text" placeholder="Player Name"><button onclick="addMotm()" style="background:#ff6b00;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Add</button></div>
+<div style="display:flex;gap:8px;margin-bottom:8px"><input id="motmMatch" type="text" placeholder="M01" disabled><input id="motmName" type="text" placeholder="Player Name" disabled><button id="motmBtn" onclick="addMotm()" disabled style="background:#444;color:#888;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Add</button></div>
 <div id="motmList"><div class="scorer"><span>Coming Soon</span><span>-</span></div></div>
 </div>
 
@@ -97,6 +101,8 @@ input[type=text]{background:#111;color:#fff;border:1px solid #333;border-radius:
 <div class="footer">ONE TEAM • ONE DREAM • ONE CHAMPION</div>
 
 <script>
+const ADMIN_PASS = "manna123"; // <-- Tomar password, chaile ekhan theke bodle dao
+let isAdmin = false;
 const teams = ["Class 11","Class 12","Batch 2026","Batch 2024","Team Ex Students"];
 const fixtures = [
 ["M01","Class 11","Class 12"],
@@ -110,17 +116,36 @@ const fixtures = [
 ["M09","Batch 2024","Class 11"],
 ["M10","Team Ex Students","Class 12"]
 ];
-let scorers=[];
-let motms=[];
-
+let scorers=[]; let motms=[];
+function adminLogin(){
+  if(isAdmin){ alert("Tumi already Admin!"); return; }
+  let p = prompt("Admin Password Dao:");
+  if(p === ADMIN_PASS){
+    isAdmin = true;
+    document.querySelectorAll("input, button").forEach(el=>{ el.disabled=false; });
+    document.getElementById("updateBtn").innerText="🔄 UPDATE ALL SCORES";
+    document.getElementById("updateBtn").style.background="#ff6b00";
+    document.getElementById("updateBtn").style.color="#fff";
+    document.getElementById("lockMsg").innerHTML="🔓 ADMIN UNLOCKED - Ebar Tumi Score Update Korte Parbe";
+    document.getElementById("lockMsg").style.background="#2a1a00";
+    document.getElementById("lockedMsg2").innerText="Admin Mode ON - Score bosiye UPDATE chap dao";
+    document.getElementById("adminBtn").innerText="✅ ADMIN LOGGED IN";
+    document.getElementById("scorerBtn").style.background="#ff6b00";
+    document.getElementById("scorerBtn").style.color="#fff";
+    document.getElementById("motmBtn").style.background="#ff6b00";
+    document.getElementById("motmBtn").style.color="#fff";
+    alert("Welcome Admin! Ebar score update korte parbe.");
+  } else { alert("Vul Password!"); }
+}
 function renderFixtures(){
   let html="";
   fixtures.forEach((f,i)=>{
-    html+=`<div class="match"><div class="match-info">MATCH ${f[0]} • GROUP STAGE</div><div class="match-row"><div class="match-teams">${f[1]} vs ${f[2]}</div><div class="score-box"><input id="s${i}a" type="number" placeholder="-"><span>:</span><input id="s${i}b" type="number" placeholder="-"></div></div></div>`;
+    html+=`<div class="match"><div class="match-info">MATCH ${f[0]} • GROUP STAGE</div><div class="match-row"><div class="match-teams">${f[1]} vs ${f[2]}</div><div class="score-box"><input id="s${i}a" type="number" placeholder="-" disabled><span>:</span><input id="s${i}b" type="number" placeholder="-" disabled></div></div></div>`;
   });
   document.getElementById("fixtures").innerHTML=html;
 }
 function updateAll(){
+  if(!isAdmin){ alert("Admin Login Koro!"); return; }
   let stats={};
   teams.forEach(t=>stats[t]={P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0});
   fixtures.forEach((f,i)=>{
@@ -141,7 +166,6 @@ function updateAll(){
     html+=`<tr><td>${idx+1}</td><td class="team">${s.name}<span style="font-size:10px;color:#7dff7d">${tag}</span></td><td>${s.P}</td><td>${s.W}</td><td>${s.D}</td><td>${s.L}</td><td>${s.GF}</td><td>${s.GD}</td><td><b>${s.PTS}</b></td></tr>`;
   });
   document.getElementById("pointsTable").innerHTML=html;
-  // Knockout Auto
   if(sorted[1] && sorted[2]){
     document.getElementById("semiText").innerText = sorted[1].name + " vs " + sorted[2].name;
     let s1=document.getElementById("semi1").value, s2=document.getElementById("semi2").value;
@@ -161,6 +185,7 @@ function updateAll(){
   }
 }
 function addScorer(){
+  if(!isAdmin) return;
   let n=document.getElementById("scorerName").value, g=document.getElementById("scorerGoal").value;
   if(!n||!g) return;
   scorers.push({n,g:parseInt(g)}); scorers.sort((a,b)=>b.g-a.g);
@@ -168,6 +193,7 @@ function addScorer(){
   document.getElementById("scorerName").value=""; document.getElementById("scorerGoal").value="";
 }
 function addMotm(){
+  if(!isAdmin) return;
   let m=document.getElementById("motmMatch").value, n=document.getElementById("motmName").value;
   if(!m||!n) return;
   motms.push({m,n});
